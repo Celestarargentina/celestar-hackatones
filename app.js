@@ -145,9 +145,9 @@ function renderSesion(){
  if(!REMOTE){const d=$("demo");d.style.display="block";d.innerHTML=`🧪 Demo local (datos solo en este navegador). Ingresar como <select onchange="lu=this.value;localStorage.setItem(KEY+'u',lu);act(async()=>{})"><option value="">Visitante (sin ingresar)</option>${db.users.map(u=>`<option value="${u.id}" ${u.id==lu?"selected":""}>${esc(u.n)}${u.admin?" (admin)":""}</option>`).join("")}</select> <a href="#" onclick="if(confirm('¿Reiniciar la demo?')){localStorage.removeItem(KEY);location.reload()}return false">Reiniciar</a>`}
  $("nombre").textContent=S.me?S.me.nombre+(S.me.admin?" · admin":""):"";
  $("sesion").innerHTML=S.me?`<button class="btn sm sec" style="margin:0" onclick="salir()">Salir</button>`:`<button class="btn sm" style="margin:0" onclick="abrirLogin()">Iniciar sesión</button>`}
-function renderHero(){const m=S.me;$("hello").innerHTML=m?`<span class="hello">👋 Hola, ${esc(m.nombre)}</span>`:"";
+function renderHero(){const m=S.me;$("hello").innerHTML=m?`<span class="hello">👋 Hola, ${esc(m.nombre)}${m.admin?" · admin":""}</span>`:"";
  $("heroCta").innerHTML=m?`<a class="btn sky" href="#hackatones" style="margin-top:0">Ver mis hackatones</a>`:`<button class="btn sky" style="margin-top:0" onclick="abrirLogin('up')">Crear mi cuenta</button><a class="btn ghost" href="#hackatones" style="margin-top:0">Ver hackatones</a>`;
- $("hackLead").textContent=m?(m.admin?"Creá y administrá las hackatones desde acá.":"Entrá a tu hackatón y te mostramos qué te toca hacer."):"Todas las ediciones, abiertas y pasadas."}
+ $("hackLead").innerHTML=m?(m.admin?`Creá y administrá las hackatones desde acá.<br><button class="btn" onclick="S.nuevo=true;renderLista();$('grid').scrollIntoView()">＋ Nueva hackatón / evento</button>`:"Entrá a tu hackatón y te mostramos qué te toca hacer."):"Todas las ediciones, abiertas y pasadas."}
 function renderLista(){
  const F=[["todos","Todos"],["vivo","En vivo"],["prox","Próximamente"],["pasado","Pasados"]];
  $("filtros").innerHTML=F.map(f=>`<button class="${S.filtro==f[0]?"on":""}" onclick="S.filtro='${f[0]}';renderLista()">${f[1]}</button>`).join("");
