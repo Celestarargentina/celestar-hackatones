@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="CelestAr organiza eventos para que el talento en ciencia y tecnología salga a la luz. Hackatones CelestAr.">
 <title>CelestAr Hackatones · Eventos de ciencia y tecnología en Argentina</title>
@@ -14,83 +14,86 @@
 @font-face{font-family:"Source Sans Pro";font-weight:700;font-display:swap;src:url(fonts/source-sans-pro-700.ttf)}
 @font-face{font-family:"Source Sans Pro";font-weight:900;font-display:swap;src:url(fonts/source-sans-pro-900.ttf)}
 :root{--deep:#031735;--space:#062451;--ink:#09264f;--sky:#9edbf2;--bright:#d7f3fc;--mist:#f4f9fb;--line:#c8dfeb;--ok:#14502a}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;font-family:"Source Sans Pro",system-ui,sans-serif;background:var(--mist);color:var(--ink);line-height:1.55;font-size:17px}
-body.busy{cursor:progress}body.busy main,body.busy section{pointer-events:none;opacity:.85}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:"Source Sans Pro",system-ui,sans-serif;color:var(--ink);line-height:1.55;font-size:17px;background:radial-gradient(900px 500px at 85% -5%,#dff1fa 0,transparent 60%),radial-gradient(700px 500px at -5% 30%,#e9f4fa 0,transparent 55%),var(--mist);min-height:100vh}
+body.busy{cursor:progress}body.busy main{pointer-events:none;opacity:.85}
 a{color:var(--space)}:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;background:rgba(3,23,53,.96);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
-.top img{height:34px;display:block}.top nav{display:flex;gap:18px;align-items:center}.top nav a{color:var(--bright);text-decoration:none;font-weight:600;font-size:15px}.top nav a:hover{color:#fff}
-@media(max-width:640px){.top nav .lk{display:none}.top img{height:28px}}
-.hero{background:radial-gradient(circle at 78% 30%,#0d3f84 0,var(--deep) 62%);color:#fff;padding:64px 20px 72px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#9edbf2 1.05px,transparent 1.15px);background-size:26px 26px;opacity:.2;mask-image:linear-gradient(to right,transparent 2%,#000 60%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 2%,#000 60%,transparent 100%)}
-.wrap{max-width:1060px;margin:0 auto;position:relative}
-.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}@media(max-width:820px){.hgrid{grid-template-columns:1fr}.hero{padding:40px 20px 52px}.hlogo{order:-1;max-width:260px}}
-.hero h1{margin:0 0 14px;font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.02;font-weight:900}.hero h1 em{font-style:normal;color:var(--sky)}
-.hero p{font-size:1.2rem;max-width:560px;color:var(--bright);margin:0 0 22px}.hlogo{width:100%;max-width:440px;justify-self:center}
-.hello{display:inline-block;background:rgba(158,219,242,.16);border:1px solid rgba(158,219,242,.4);border-radius:99px;padding:5px 14px;font-weight:600;margin-bottom:14px;color:var(--bright)}
-section{padding:56px 20px}section.alt{background:#fff}
-h2{margin:0 0 6px;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;color:var(--space);line-height:1.1}.lead{max-width:680px;font-size:1.1rem;margin:0 0 26px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:10px;z-index:20;margin:10px auto 0;max-width:1040px;width:calc(100% - 24px);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 22px;box-shadow:0 4px 20px rgba(6,36,81,.08)}
+.top img{height:36px;display:block}.top nav{display:flex;gap:6px;align-items:center}.top nav a.lk{color:var(--space);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:99px}.top nav a.lk:hover{background:var(--bright)}
+@media(max-width:640px){.top nav .lk,.top .nm{display:none}.top img{height:30px}}
+.panel{margin:22px auto 0;max-width:1040px;width:calc(100% - 24px);background:radial-gradient(circle at 80% 30%,#0d3f84 0,var(--deep) 65%);color:#fff;border-radius:28px;padding:44px 40px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.panel::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#9edbf2 1.05px,transparent 1.15px);background-size:26px 26px;opacity:.18;mask-image:linear-gradient(to right,transparent 5%,#000 70%,transparent);-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 70%,transparent)}
+.panel>*{position:relative}.panel h1{margin:0 0 12px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;font-weight:900}.panel h1 em{font-style:normal;color:var(--sky)}.panel p{margin:0 0 16px;color:var(--bright);font-size:1.12rem;max-width:520px}.panel img{width:100%;max-width:340px;justify-self:center}
+@media(max-width:760px){.panel{grid-template-columns:1fr;padding:28px 22px;border-radius:22px}.panel img{order:-1;max-width:210px;justify-self:start}}
+.hello{display:inline-block;background:rgba(158,219,242,.16);border:1px solid rgba(158,219,242,.4);border-radius:99px;padding:4px 14px;font-weight:600;margin-bottom:12px;color:var(--bright)}
+section{padding:46px 0}
+h2{margin:0 0 6px;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--ink);line-height:1.05;letter-spacing:-.01em}.lead{margin:0 0 22px;font-size:1.08rem;color:#46628a;max-width:640px}
 .eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:#2a7da0;margin-bottom:6px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(6,36,81,.05)}section.alt .card{background:var(--mist);box-shadow:none}.grid3 .card{margin:0}
-.card h3,h3{margin:0 0 6px;font-size:19px;font-weight:700;color:var(--space)}
-.ico{font-size:30px;line-height:1;margin-bottom:8px;display:block}
-.btn{background:var(--space);color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:46px;font:inherit;font-weight:700;cursor:pointer;margin:10px 8px 0 0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s,box-shadow .15s}
+.filtros{display:inline-flex;gap:2px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:99px;padding:5px;margin-bottom:24px;max-width:100%;overflow-x:auto}
+.filtros button{background:none;border:0;border-radius:99px;padding:9px 18px;font:inherit;font-weight:600;color:#46628a;cursor:pointer;white-space:nowrap}.filtros button.on{background:#fff;color:var(--ink);box-shadow:0 1px 6px rgba(6,36,81,.18)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.hc{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:26px;padding:10px;cursor:pointer;transition:transform .15s,box-shadow .2s;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;width:100%}
+.hc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,36,81,.14)}
+.ban{position:relative;border-radius:18px;aspect-ratio:16/9;overflow:hidden;background:#0b2a5a}.ban>img.im{width:100%;height:100%;object-fit:cover;display:block}
+.ban.fb{background:radial-gradient(circle at 75% 25%,#1a5fb0 0,#062451 60%,#031735 100%);display:flex;align-items:center;justify-content:center}.ban.fb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#9edbf2 1px,transparent 1.2px);background-size:22px 22px;opacity:.22}.ban.fb img.lg{position:relative;width:46%;max-width:210px;opacity:.95}
+.chip{position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.chip.vivo{background:#d6f0dc;color:var(--ok)}.chip.prox{background:#fff3d6;color:#7a4e00}
+.hc .b{padding:14px 10px 6px;flex:1}.hc h3{margin:0 0 4px;font-size:20px;font-weight:700;color:var(--ink)}.hc .d{color:#46628a;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:46px}
+.hc .win{margin-top:8px;font-size:14px;font-weight:600;color:#7a5a00}
+.hc .f{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin:10px 10px 6px;padding-top:12px;color:#46628a;font-size:15px}.arrow{width:36px;height:36px;border-radius:50%;background:var(--bright);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--space)}
+.hc.new{border:2px dashed var(--sky);background:transparent;align-items:center;justify-content:center;min-height:250px;color:var(--space);font-weight:700;font-size:18px;gap:6px}
+.card{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}.card h3,h3{margin:0 0 6px;font-size:19px;font-weight:700;color:var(--space)}
+.alt{background:rgba(255,255,255,.6);border-top:1px solid var(--line)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.g3 .card{margin:0}.ico{font-size:30px;line-height:1;margin-bottom:8px;display:block}
+.btn{background:var(--space);color:#fff;border:0;border-radius:99px;padding:12px 22px;min-height:46px;font:inherit;font-weight:700;cursor:pointer;margin:10px 8px 0 0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s,box-shadow .15s}
 .btn:hover{box-shadow:0 4px 14px rgba(6,36,81,.25)}.btn:active{transform:scale(.98)}
-.btn.sec{background:#fff;color:var(--space);border:2px solid var(--space)}.btn.sky{background:var(--sky);color:var(--deep)}.btn.ghost{background:transparent;color:#fff;border:2px solid var(--sky)}.btn.red{background:#fff;color:#a00;border:2px solid #d99}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.sm{padding:6px 12px;min-height:34px;font-size:14px;margin:4px 6px 0 0;border-radius:10px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;-webkit-overflow-scrolling:touch}
-.tab{display:flex;align-items:center;flex:none;background:#fff;border:2px solid var(--line);border-radius:14px}.tab.on{border-color:var(--space);background:var(--bright)}
-.tab button{background:none;border:0;padding:10px 16px;font:inherit;font-weight:700;color:var(--space);cursor:pointer;white-space:nowrap}.tab .x{padding:10px;color:#a00;opacity:.7}
-.tab.new{border-style:dashed}
-.sub{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}.sub button{flex:none;background:#fff;border:2px solid var(--line);color:var(--space);border-radius:99px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}.sub button.on{background:var(--space);color:#fff;border-color:var(--space)}
+.btn.sec{background:#fff;color:var(--space);border:2px solid var(--space)}.btn.sky{background:var(--sky);color:var(--deep)}.btn.ghost{background:transparent;color:#fff;border:2px solid var(--sky)}.btn.red{background:#fff;color:#a00;border:2px solid #d99}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.sm{padding:6px 14px;min-height:34px;font-size:14px;margin:4px 6px 0 0}
+.back{background:none;border:0;font:inherit;font-weight:600;color:var(--space);cursor:pointer;padding:6px 0;margin-bottom:12px}
+.dh{margin-bottom:16px}.dh .ban{aspect-ratio:21/8;border-radius:24px;margin-bottom:16px}@media(max-width:640px){.dh .ban{aspect-ratio:16/9}}.dh h2{font-size:clamp(1.8rem,4.5vw,2.6rem)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;color:#46628a;font-size:15px;margin:4px 0 0}
+.sub{display:flex;gap:6px;overflow-x:auto;margin:6px 0 16px;padding-bottom:4px}.sub button{flex:none;background:rgba(255,255,255,.9);border:2px solid var(--line);color:var(--space);border-radius:99px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}.sub button.on{background:var(--space);color:#fff;border-color:var(--space)}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}label.chk input{width:20px;height:20px;margin-top:2px;flex:none}
-input,select,textarea{width:100%;padding:11px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{border-color:var(--sky);outline:none}textarea{min-height:90px}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--bright);color:var(--space);vertical-align:middle}.pill.eval{background:#fde9c0;color:#7a4e00}.pill.fin{background:#d6f0dc;color:var(--ok)}
+input,select,textarea{width:100%;padding:11px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{border-color:var(--sky);outline:none}textarea{min-height:90px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--bright);color:var(--space);vertical-align:middle}.pill.fin{background:#d6f0dc;color:var(--ok)}.pill.eval{background:#fde9c0;color:#7a4e00}
 .small{font-size:14px;opacity:.85}.warn{background:#fff3d6;color:#6b4300;padding:11px 14px;border-radius:12px;font-size:15px}.err{background:#fde2e2;color:#7a1010;padding:11px 14px;border-radius:12px;font-size:15px}.okb{background:#dff3e4;color:var(--ok);padding:11px 14px;border-radius:12px}
 .empty{text-align:center;padding:30px 16px;color:#46628a}.empty .ico{font-size:42px}
-.steps{display:flex;gap:0;margin:12px 0 2px}.steps div{flex:1;text-align:center;font-size:13px;font-weight:600;color:#7d97b8;position:relative;padding-top:22px}.steps div::before{content:"";position:absolute;top:4px;left:0;right:0;height:5px;background:var(--line)}.steps div::after{content:"";position:absolute;top:0;left:50%;margin-left:-7px;width:14px;height:14px;border-radius:50%;background:var(--line)}
+.steps{display:flex;margin:14px 0 2px}.steps div{flex:1;text-align:center;font-size:13px;font-weight:600;color:#7d97b8;position:relative;padding-top:22px}.steps div::before{content:"";position:absolute;top:4px;left:0;right:0;height:5px;background:var(--line)}.steps div::after{content:"";position:absolute;top:0;left:50%;margin-left:-7px;width:14px;height:14px;border-radius:50%;background:var(--line)}
 .steps div.done,.steps div.cur{color:var(--space)}.steps div.done::before,.steps div.cur::before{background:var(--sky)}.steps div.done::after,.steps div.cur::after{background:var(--space)}.steps div.cur::after{box-shadow:0 0 0 4px var(--sky)}
-.next{background:linear-gradient(135deg,var(--space),#0d3f84);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.next .ico{font-size:38px;margin:0}.next h3{color:#fff;margin:0 0 2px}.next p{margin:0;color:var(--bright)}.next .tx{flex:1;min-width:200px}.next .btn{margin:0}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--bright)}td.n,th.n{text-align:right}.win{background:#fff6dc}.tw{overflow-x:auto}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:26px;font-weight:900;color:var(--space)}
+.next{background:linear-gradient(135deg,var(--space),#0d3f84);color:#fff;border-radius:20px;padding:20px 22px;margin-bottom:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.next .ico{font-size:38px;margin:0}.next h3{color:#fff;margin:0 0 2px}.next p{margin:0;color:var(--bright)}.next .tx{flex:1;min-width:200px}.next .btn{margin:0}
+.pimg{width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-bottom:10px;display:block}.thumb{width:140px;height:90px;object-fit:cover;border-radius:10px;display:block;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--bright)}td.n,th.n{text-align:right}.winr{background:#fff6dc}.tw{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:26px;font-weight:900;color:var(--space)}
 .bar{height:12px;background:var(--sky);border-radius:3px;display:inline-block;vertical-align:middle}
 .row{display:grid;grid-template-columns:1fr 340px;gap:16px}@media(max-width:820px){.row{grid-template-columns:1fr}.row .vote{order:-1;position:static!important}}
-.notas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.notas button{padding:13px 0;border:2px solid var(--space);background:#fff;color:var(--space);border-radius:10px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.notas button.on{background:var(--space);color:#fff}
-.selc{cursor:pointer}.selc:hover{background:var(--mist)}.selc.on{outline:3px solid var(--sky)}
-.win-card{background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid #ecc96a}
+.notas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.notas button{padding:13px 0;border:2px solid var(--space);background:#fff;color:var(--space);border-radius:12px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.notas button.on{background:var(--space);color:#fff}
+.selc{cursor:pointer}.selc:hover{background:var(--mist)}.selc.on{outline:3px solid var(--sky)}.win-card{background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid #ecc96a}
 #modal{position:fixed;inset:0;background:rgba(3,23,53,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}#modal.on{display:flex}#modal .card{max-width:420px;width:100%;max-height:92vh;overflow:auto;margin:0;padding:24px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;max-width:92%;box-shadow:0 6px 24px rgba(0,0,0,.25);border-radius:12px}
-footer{background:var(--deep);color:var(--bright);padding:32px 20px;font-size:15px}footer a{color:var(--sky)}footer img{height:40px;display:block;margin-bottom:12px}
+footer{background:var(--deep);color:var(--bright);padding:32px 20px;font-size:15px;margin-top:30px}footer a{color:var(--sky)}footer img{height:40px;display:block;margin-bottom:12px}
 .demo{background:#fff3cd;color:#5c4400;padding:7px 20px;font-size:13px;border-bottom:1px solid #e8d48a}.demo select{width:auto;display:inline-block;padding:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <div id="demo" class="demo" style="display:none"></div>
-<header class="top"><a href="#inicio"><img src="img/logo-blanco.png" alt="CelestAr"></a>
-<nav><a class="lk" href="#quienes">Quiénes somos</a><a class="lk" href="#hackatones">Hackatones</a><a class="lk" href="#pasadas">Pasadas</a><span id="sesion"></span></nav></header>
-
-<div id="inicio" class="hero"><div class="wrap hgrid"><div>
-<div id="hello"></div>
-<h1>Hacemos eventos para que el <em>talento salga a la luz</em>.</h1>
-<p>Un espacio para que jóvenes de toda Argentina muestren lo que saben hacer en ciencia y tecnología. Participá con tu equipo, evaluá como jurado o seguí los resultados.</p>
-<div id="heroCta"></div></div>
-<img class="hlogo" src="img/logo-celestar-blanco.png" alt="CelestAr · Imaginación hecha posible"></div></div>
-
-<section id="hackatones"><div class="wrap"><div class="eyebrow">Tu lugar en la hackatón</div><h2>Hackatones</h2><p class="lead" id="hackLead">Elegí una hackatón para ver de qué se trata y qué te toca hacer.</p><div id="hacks"></div></div></section>
-
-<section id="quienes" class="alt"><div class="wrap">
-<div class="eyebrow">Quiénes somos</div><h2>Somos CelestAr</h2>
-<p class="lead">Organizamos eventos de ciencia y tecnología y hacemos divulgación científica en todo el país. Nuestro objetivo es que el talento se vea, y para eso creamos los espacios donde pueda mostrarse.</p>
-<div class="grid3">
-<div class="card"><span class="ico">🚀</span><h3>Misión</h3>Democratizar el acceso al conocimiento científico y tecnológico a través de eventos, competencias y espacios prácticos de creación. Encender la semilla de la curiosidad: la innovación está al alcance de todos.</div>
-<div class="card"><span class="ico">🔭</span><h3>Visión</h3>Ser la asociación de referencia en la formación de una comunidad curiosa, creativa e innovadora, capaz de transformar ideas en soluciones concretas.</div>
-<div class="card"><span class="ico">🔬</span><h3>Divulgación científica</h3>Charlas, muestras y contenidos para acercar la ciencia y la tecnología a todas las personas, de manera simple y cercana.</div></div>
-<h3 style="margin-top:34px;font-size:22px">¿Cómo funciona una hackatón CelestAr?</h3>
-<div class="grid3" style="margin-top:12px"><div class="card"><span class="ico">📝</span><b>1 · Cargás tu proyecto</b><br>Con tu equipo subís la descripción y la documentación que quieras: links o archivos.</div>
-<div class="card"><span class="ico">⭐</span><b>2 · Vota el jurado</b><br>Cada jurado evalúa con una nota del 1 al 10 y, si quiere, un comentario. Los votos son individuales.</div>
-<div class="card"><span class="ico">🏆</span><b>3 · Resultados y encuesta</b><br>Se publican los ganadores y te pedimos tu opinión para mejorar la próxima.</div></div>
-</div></section>
-
-<section id="pasadas"><div class="wrap"><div class="eyebrow">Historial</div><h2>Hackatones pasadas</h2><p class="lead">Las hackatones que terminaron quedan acá, con sus ganadores.</p><div id="pasadasBox"></div></div></section>
-
+<header class="top"><a href="#" onclick="ir(null);return false"><img src="img/logo-azul.png" alt="CelestAr"></a>
+<nav><a class="lk" href="#hackatones">Hackatones</a><a class="lk" href="#quienes">Quiénes somos</a><span class="nm small" id="nombre"></span><span id="sesion"></span></nav></header>
+<main>
+<div id="lista">
+ <div class="panel"><div><div id="hello"></div><h1>Hacemos eventos para que el <em>talento salga a la luz</em>.</h1><p>Un espacio para que jóvenes de toda Argentina muestren lo que saben hacer en ciencia y tecnología.</p><div id="heroCta"></div></div><img src="img/logo-celestar-blanco.png" alt="CelestAr · Imaginación hecha posible"></div>
+ <section id="hackatones"><div class="wrap"><h2>Hackatones</h2><p class="lead" id="hackLead">Todas las ediciones, abiertas y pasadas.</p>
+  <div class="filtros" id="filtros"></div><div class="grid" id="grid"></div></div></section>
+ <section id="quienes" class="alt"><div class="wrap"><div class="eyebrow">Quiénes somos</div><h2 style="font-size:clamp(1.8rem,4vw,2.5rem)">Somos CelestAr</h2>
+  <p class="lead">Organizamos eventos de ciencia y tecnología y hacemos divulgación científica en todo el país. Nuestro objetivo es que el talento se vea, y para eso creamos los espacios donde pueda mostrarse.</p>
+  <div class="g3"><div class="card"><span class="ico">🚀</span><h3>Misión</h3>Democratizar el acceso al conocimiento científico y tecnológico a través de eventos, competencias y espacios prácticos de creación. Encender la semilla de la curiosidad: la innovación está al alcance de todos.</div>
+  <div class="card"><span class="ico">🔭</span><h3>Visión</h3>Ser la asociación de referencia en la formación de una comunidad curiosa, creativa e innovadora, capaz de transformar ideas en soluciones concretas.</div>
+  <div class="card"><span class="ico">🔬</span><h3>Divulgación científica</h3>Charlas, muestras y contenidos para acercar la ciencia y la tecnología a todas las personas, de manera simple y cercana.</div></div>
+  <h3 style="margin-top:32px;font-size:22px">¿Cómo funciona una hackatón CelestAr?</h3>
+  <div class="g3" style="margin-top:12px"><div class="card"><span class="ico">📝</span><b>1 · Cargás tu proyecto</b><br>Con tu equipo subís nombre, descripción, una imagen si querés, y la documentación que quieras.</div>
+  <div class="card"><span class="ico">⭐</span><b>2 · Evaluación</b><br>Cada proyecto se evalúa con una nota del 1 al 10, de forma individual y confidencial.</div>
+  <div class="card"><span class="ico">🏆</span><b>3 · Resultados</b><br>Se publican los ganadores y te pedimos tu opinión para mejorar la próxima.</div></div>
+ </div></section>
+</div>
+<div id="detalle" style="display:none"><div class="wrap" style="padding-top:22px;padding-bottom:30px" id="detalleBox"></div></div>
+</main>
 <footer><div class="wrap"><img src="img/logo-blanco.png" alt="CelestAr">Escribinos: <a href="mailto:celestarargentina@gmail.com">celestarargentina@gmail.com</a> · <a href="privacidad.html">Privacidad y datos</a> · <a href="terminos.html">Términos</a><br><span class="small">Si sos menor de 18 años, participás con autorización de tu madre, padre o tutor.</span></div></footer>
 <div id="modal"><div class="card" id="modalBody"></div></div><div id="toast"></div>
 <script src="config.js"></script>
