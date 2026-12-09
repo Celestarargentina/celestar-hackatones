@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://celestarargentina.github.io/celestar-hackatones/sitemap.xml
