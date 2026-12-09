@@ -13,7 +13,7 @@ let sb=null;
 const q=async p=>{const{data,error}=await p;if(error)throw new Error(error.message);return data};
 const R={
  async init(){await new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";e.onload=ok;e.onerror=()=>no(new Error("No se pudo cargar la librería (¿sin internet?)"));document.head.appendChild(e)});
-  sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);await R.refresh()},
+  sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{storageKey:"celestar-auth",persistSession:true,autoRefreshToken:true}});await R.refresh()},
  async refresh(){
   const{data:{session}}=await sb.auth.getSession();const u=session?.user;
   S.hacks=(await q(sb.from("hackatones").select("*").order("fecha",{ascending:false,nullsFirst:false}))).map(h=>({id:h.id,nombre:h.nombre,lugar:h.lugar,fecha:h.fecha,descripcion:h.descripcion,estado:h.estado,desempate:h.desempate,publicar:h.resultados_publicados,reglas:h.reglas,premios:h.premios,bannerPath:h.banner_path,banner:h.banner_path?`${CFG.SUPABASE_URL}/storage/v1/object/public/banners/${h.banner_path}`:null}));
