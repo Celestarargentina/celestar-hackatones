@@ -39,7 +39,7 @@ const R={
   for(const h of S.hacks.filter(h=>h.estado=="finalizada"&&h.publicar))S.ganadores[h.id]=await q(sb.rpc("ganadores",{ev:h.id}));
  },
  async login(email,pw){const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw new Error(error.message=="Invalid login credentials"?"Mail o contraseña incorrectos":error.message)},
- async signup(email,pw,nombre){const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nombre}}});if(error)throw new Error(error.message);return !!data.session},
+ async signup(email,pw,nombre){const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nombre,origen:"hackatones",acepto_terminos:"true"}}});if(error)throw new Error(error.message);return !!data.session},
  async logout(){await sb.auth.signOut()},
  async reset(email){const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw new Error(error.message)},
  async crearHack(o){await q(sb.rpc("crear_hackaton",{p_nombre:o.nombre,p_lugar:o.lugar||null,p_fecha:o.fecha||null,p_desc:o.descripcion||null}))},
