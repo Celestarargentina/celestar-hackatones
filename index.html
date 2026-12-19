@@ -5,9 +5,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="CelestAr organiza eventos para que el talento en ciencia y tecnología salga a la luz. Hackatones CelestAr.">
 <title>CelestAr Hackatones · Eventos de ciencia y tecnología en Argentina</title>
-<link rel="canonical" href="https://celestar.com.ar/celestar-hackatones/">
-<meta property="og:title" content="CelestAr Hackatones"><meta property="og:description" content="Eventos para que el talento en ciencia y tecnología salga a la luz."><meta property="og:type" content="website"><meta property="og:url" content="https://celestar.com.ar/celestar-hackatones/">
-<link rel="icon" type="image/png" href="img/logo-celestar-chico.png">
+<link rel="canonical" href="https://hackatones.celestar.com.ar/">
+<meta property="og:title" content="CelestAr Hackatones"><meta property="og:description" content="Eventos para que el talento en ciencia y tecnología salga a la luz."><meta property="og:type" content="website"><meta property="og:url" content="https://hackatones.celestar.com.ar/"><meta property="og:image" content="https://hackatones.celestar.com.ar/img/og-celestar.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_AR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hackatones.celestar.com.ar/img/og-celestar.png"><meta name="theme-color" content="#031735">
+<link rel="icon" type="image/png" href="img/favicon-48.png" sizes="48x48"><link rel="icon" type="image/png" href="img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="img/favicon-192.png">
 <style>
 @font-face{font-family:"Source Sans Pro";font-weight:400;font-display:swap;src:url(fonts/source-sans-pro-400.ttf)}
 @font-face{font-family:"Source Sans Pro";font-weight:600;font-display:swap;src:url(fonts/source-sans-pro-600.ttf)}
@@ -16,12 +16,12 @@
 :root{--deep:#031735;--space:#062451;--ink:#09264f;--sky:#9edbf2;--bright:#d7f3fc;--mist:#f4f9fb;--line:#c8dfeb;--ok:#14502a}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;font-family:"Source Sans Pro",system-ui,sans-serif;color:var(--ink);line-height:1.55;font-size:17px;background:radial-gradient(900px 500px at 85% -5%,#dff1fa 0,transparent 60%),radial-gradient(700px 500px at -5% 30%,#e9f4fa 0,transparent 55%),var(--mist);min-height:100vh}
-body.busy{cursor:progress}body.busy main{pointer-events:none;opacity:.85}
+body.busy{cursor:progress}body.busy main{pointer-events:none;opacity:.85}body.busy::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:80;background:linear-gradient(90deg,transparent,var(--sky),var(--space),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:carga 1s linear infinite}body.busy::after{content:"Cargando…";position:fixed;top:14px;right:16px;z-index:80;background:var(--space);color:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(6,36,81,.3)}@keyframes carga{from{background-position:-50% 0}to{background-position:150% 0}}.cargando{text-align:center;padding:30px 16px;color:#46628a}
 a{color:var(--space)}:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .top{position:sticky;top:10px;z-index:20;margin:10px auto 0;max-width:1040px;width:calc(100% - 24px);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 22px;box-shadow:0 4px 20px rgba(6,36,81,.08)}
 .top img{height:36px;display:block}.top nav{display:flex;gap:6px;align-items:center}.top nav a.lk{color:var(--space);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:99px}.top nav a.lk:hover{background:var(--bright)}
-@media(max-width:640px){.top nav .lk,.top .nm{display:none}.top img{height:30px}}
+@media(max-width:640px){.top .nm{display:none}.top img{height:30px}.top{flex-wrap:wrap;border-radius:22px;padding:8px 12px;gap:4px 8px}.top nav{flex-wrap:wrap;gap:2px;flex:1;justify-content:flex-end}.top nav a.lk{font-size:14px;padding:6px 9px}}
 .panel{margin:22px auto 0;max-width:1040px;width:calc(100% - 24px);background:radial-gradient(circle at 80% 30%,#0d3f84 0,var(--deep) 65%);color:#fff;border-radius:28px;padding:44px 40px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
 .panel::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#9edbf2 1.05px,transparent 1.15px);background-size:26px 26px;opacity:.18;mask-image:linear-gradient(to right,transparent 5%,#000 70%,transparent);-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 70%,transparent)}
 .panel>*{position:relative}.panel h1{margin:0 0 12px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;font-weight:900}.panel h1 em{font-style:normal;color:var(--sky)}.panel p{margin:0 0 16px;color:var(--bright);font-size:1.12rem;max-width:520px}.panel img{width:100%;max-width:340px;justify-self:center}
@@ -52,7 +52,7 @@ h2{margin:0 0 6px;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--i
 .dh{margin-bottom:16px}.dh .ban{aspect-ratio:21/8;border-radius:24px;margin-bottom:16px}@media(max-width:640px){.dh .ban{aspect-ratio:16/9}}.dh h2{font-size:clamp(1.8rem,4.5vw,2.6rem)}
 .meta{display:flex;gap:16px;flex-wrap:wrap;color:#46628a;font-size:15px;margin:4px 0 0}
 .sub{display:flex;gap:6px;overflow-x:auto;margin:6px 0 16px;padding-bottom:4px}.sub button{flex:none;background:rgba(255,255,255,.9);border:2px solid var(--line);color:var(--space);border-radius:99px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}.sub button.on{background:var(--space);color:#fff;border-color:var(--space)}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}label.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}label.chk input{width:20px;height:20px;margin-top:2px;flex:none}label.chk>span{flex:1;min-width:0}
 input,select,textarea{width:100%;padding:11px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{border-color:var(--sky);outline:none}textarea{min-height:90px}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--bright);color:var(--space);vertical-align:middle}.pill.fin{background:#d6f0dc;color:var(--ok)}.pill.eval{background:#fde9c0;color:#7a4e00}
 .small{font-size:14px;opacity:.85}.warn{background:#fff3d6;color:#6b4300;padding:11px 14px;border-radius:12px;font-size:15px}.err{background:#fde2e2;color:#7a1010;padding:11px 14px;border-radius:12px;font-size:15px}.okb{background:#dff3e4;color:var(--ok);padding:11px 14px;border-radius:12px}
@@ -67,9 +67,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 .row{display:grid;grid-template-columns:1fr 340px;gap:16px}@media(max-width:820px){.row{grid-template-columns:1fr}.row .vote{order:-1;position:static!important}}
 .notas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.notas button{padding:13px 0;border:2px solid var(--space);background:#fff;color:var(--space);border-radius:12px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.notas button.on{background:var(--space);color:#fff}
 .selc{cursor:pointer}.selc:hover{background:var(--mist)}.selc.on{outline:3px solid var(--sky)}.win-card{background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid #ecc96a}
-#modal{position:fixed;inset:0;background:rgba(3,23,53,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}#modal.on{display:flex}#modal .card{max-width:420px;width:100%;max-height:92vh;overflow:auto;margin:0;padding:24px}
+#modal{position:fixed;inset:0;background:rgba(3,23,53,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}#modal.on{display:flex}#modal .card{max-width:420px;width:100%;max-height:92vh;overflow:auto;margin:0;padding:24px;background:#fff}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;max-width:92%;box-shadow:0 6px 24px rgba(0,0,0,.25);border-radius:12px}
-footer{background:var(--deep);color:var(--bright);padding:32px 20px;font-size:15px;margin-top:30px}footer a{color:var(--sky)}footer img{height:40px;display:block;margin-bottom:12px}
+footer{background:var(--deep);color:var(--bright);padding:32px 20px;font-size:15px;margin-top:30px}footer a{color:var(--sky)}footer .rs{margin:0 0 6px}footer img{height:40px;display:block;margin-bottom:12px}
 .demo{background:#fff3cd;color:#5c4400;padding:7px 20px;font-size:13px;border-bottom:1px solid #e8d48a}.demo select{width:auto;display:inline-block;padding:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
@@ -80,7 +80,7 @@ footer{background:var(--deep);color:var(--bright);padding:32px 20px;font-size:15
 <div id="lista">
  <div class="panel"><div><div id="hello"></div><h1>Hacemos eventos para que el <em>talento salga a la luz</em>.</h1><p>Un espacio para que jóvenes de toda Argentina muestren lo que saben hacer en ciencia y tecnología.</p><div id="heroCta"></div></div><img src="img/logo-celestar-blanco.png" alt="CelestAr · Imaginación hecha posible"></div>
  <section id="hackatones"><div class="wrap"><h2>Hackatones</h2><p class="lead" id="hackLead">Todas las ediciones, abiertas y pasadas.</p>
-  <div class="filtros" id="filtros"></div><div class="grid" id="grid"></div></div></section>
+  <div class="filtros" id="filtros"></div><div class="grid" id="grid"><div class="cargando">Cargando hackatones…</div></div></div></section>
  <section id="quienes" class="alt"><div class="wrap"><div class="eyebrow">Quiénes somos</div><h2 style="font-size:clamp(1.8rem,4vw,2.5rem)">Somos CelestAr</h2>
   <p class="lead">Organizamos eventos de ciencia y tecnología y hacemos divulgación científica en todo el país. Nuestro objetivo es que el talento se vea, y para eso creamos los espacios donde pueda mostrarse.</p>
   <div class="g3"><div class="card"><span class="ico">🚀</span><h3>Misión</h3>Democratizar el acceso al conocimiento científico y tecnológico a través de eventos, competencias y espacios prácticos de creación. Encender la semilla de la curiosidad: la innovación está al alcance de todos.</div>
@@ -94,7 +94,7 @@ footer{background:var(--deep);color:var(--bright);padding:32px 20px;font-size:15
 </div>
 <div id="detalle" style="display:none"><div class="wrap" style="padding-top:22px;padding-bottom:30px" id="detalleBox"></div></div>
 </main>
-<footer><div class="wrap"><img src="img/logo-blanco.png" alt="CelestAr">Escribinos: <a href="mailto:celestarargentina@gmail.com">celestarargentina@gmail.com</a> · <a href="privacidad.html">Privacidad y datos</a> · <a href="terminos.html">Términos</a><br><span class="small">Si sos menor de 18 años, participás con autorización de tu madre, padre o tutor.</span></div></footer>
+<footer><div class="wrap"><img src="img/logo-blanco.png" alt="CelestAr">Escribinos: <a href="mailto:celestarargentina@gmail.com">celestarargentina@gmail.com</a> · <a href="privacidad.html">Privacidad y datos</a> · <a href="terminos.html">Términos</a> · <a href="conducta.html">Código de conducta</a><br><span class="rs">Seguinos en <a href="https://www.instagram.com/celestarargentina" target="_blank" rel="noopener">Instagram @celestarargentina</a></span><span class="small">Si sos menor de 18 años, participás con autorización de tu madre, padre o tutor.</span></div></footer>
 <div id="modal"><div class="card" id="modalBody"></div></div><div id="toast"></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
